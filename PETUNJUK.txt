@@ -1,0 +1,14 @@
+CLEREK CC21 ULTRA v2.2
+
+Perbaikan utama:
+- Metode 2 mengurangi pembayaran kartu, e-wallet/QRIS, voucher, dan pembayaran online (ol_payment).
+- Pembulatan hasil rupiah untuk menghindari selisih pecahan floating point.
+- Metode 1 menghitung tunai diterima dikurangi kembalian; top up Virgo ditampilkan sebagai informasi bagian kembalian, bukan potongan ganda.
+
+Catatan:
+- Belum ada transaksi top up Virgo positif pada database contoh 28/11/2026. Validasi top up nyata menunggu database ekspor yang memiliki transaksi Virgo.
+- Pembayaran online diambil dari kolom ol_payment; voucher dari kolom voucher.
+- sql.js dan JSZip dimuat dari CDN sehingga pembukaan database memerlukan internet.
+- Cetak memakai dialog cetak browser/Android, bukan koneksi Bluetooth ESC/POS langsung.
+
+Aplikasi Clerek asli tidak diubah.
