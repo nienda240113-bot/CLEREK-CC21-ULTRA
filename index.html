@@ -91,6 +91,51 @@ table.data th{background:#f8f3fc}
 @media(max-width:420px){.reporthead .bigmoney{font-size:clamp(40px,11vw,54px);letter-spacing:-1.8px}}
 @media(prefers-reduced-motion:no-preference){.reporthead .bigmoney{animation:clerkGlow 4s ease-in-out infinite}}
 @keyframes clerkGlow{0%,100%{filter:drop-shadow(0 8px 7px #180613a6)}50%{filter:drop-shadow(0 10px 11px #ff315b72)}}
+
+/* FINAL FIX: target the actual totalCash element; keep the purple report card */
+.reporthead{
+  background:radial-gradient(ellipse at 92% 5%,#b477f3 0,transparent 36%),linear-gradient(125deg,#24103e 0%,#512486 66%,#7542c4 100%) !important;
+  border:1px solid #ffffff26;
+  box-shadow:0 22px 48px #35145b38,inset 0 1px 0 #ffffff35;
+}
+#totalCash{
+  display:inline-block !important;
+  position:relative;
+  max-width:100%;
+  margin:14px 0 18px;
+  padding:3px 0 9px;
+  font-size:clamp(43px,10.5vw,68px) !important;
+  line-height:1.04;
+  font-weight:950 !important;
+  letter-spacing:-2.6px;
+  font-variant-numeric:tabular-nums;
+  color:#ff304f !important;
+  background:linear-gradient(180deg,#fffafa 0%,#ffb8c1 13%,#ff4059 34%,#e5092f 58%,#a00020 78%,#ff7180 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent !important;
+  -webkit-text-stroke:1px #ffc0c8;
+  text-shadow:0 1px 0 #ffccd1,0 2px 0 #c91838,0 4px 0 #a20c2a,0 6px 0 #760b25,0 9px 12px #170611a8,0 0 22px #ff234b70;
+  filter:drop-shadow(0 8px 7px #180613a6);
+}
+#totalCash:after{
+  content:"";
+  position:absolute;
+  left:2%;right:8%;top:2px;height:30%;
+  border-radius:50%;
+  background:linear-gradient(180deg,#ffffff75,#ffffff00);
+  filter:blur(5px);
+  pointer-events:none;
+}
+@media(max-width:420px){#totalCash{font-size:clamp(40px,11vw,54px) !important;letter-spacing:-1.8px}}
+@media(prefers-reduced-motion:no-preference){
+  #totalCash{animation:clerkTotalGlow 4s ease-in-out infinite}
+}
+@keyframes clerkTotalGlow{
+  0%,100%{filter:drop-shadow(0 8px 7px #180613a6)}
+  50%{filter:drop-shadow(0 10px 11px #ff315b85)}
+}
+
 </style>
 </head>
 <body><div class="shell">
